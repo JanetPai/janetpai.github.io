@@ -180,6 +180,7 @@ for p in PROJECTS:
     s = p["slug"]
     slices = sorted(f for f in os.listdir(IMG) if f.startswith(s + "-") and f[len(s) + 1:len(s) + 3].isdigit())
     pw, ph = size(f"{s}-partners.webp")
+    hw, hh = size(f"{s}-hero.webp")
     meta = "\n".join(f"""            <div><dt>{k}</dt><dd>{v}</dd></div>""" for k, v in p["meta"])
     about = "\n".join(f"          <p>{t}</p>" for t in p["about"])
     case = ""
@@ -196,7 +197,7 @@ for p in PROJECTS:
         <span class="label">合作對象</span>
         <img src="../images/{s}-partners.webp" alt="{p['partners']}" width="{round(pw / 1.5)}" height="{round(ph / 1.5)}">
       </div>
-      <div class="hero"><img src="../images/{s}-hero.webp" alt="{p['title']}" width="1920" height="1440" data-zoom></div>
+      <div class="hero"><img src="../images/{s}-hero.webp" alt="{p['title']}" width="{hw}" height="{hh}" data-zoom></div>
     </section>
     <hr class="divider">
     <section class="container">

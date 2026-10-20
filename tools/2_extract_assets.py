@@ -1,6 +1,8 @@
 """步驟 2：從 PDF 頁面圖裁出 Logo、首頁封面、作品主圖、合作對象、About 照片。
 用法：python 2_extract_assets.py <頁面圖資料夾> <website/images>"""
-import sys
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bgremove
 import numpy as np
 from PIL import Image
 
@@ -56,7 +58,13 @@ for s, (x, y) in zip(slugs, pos):
 # 每個作品頁的主圖與合作對象 Logo
 for n, s in zip([2, 3, 4, 5, 6], slugs):
     im = page(n)
-    save(c(im, 320, 596, 1600, 1556), f"{s}-hero")
+    hero = c(im, 320, 596, 1600, 1556)
+    if s == "laijia":  # 來嘉走走主圖：把電腦和手機從插畫背景中取出
+        hero = bgremove.refine_dark_edges(bgremove.lift(hero))
+        l, t, r, b = hero.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox()
+        P = 48  # 去背後裁掉多餘的透明空白
+        hero = hero.crop((max(0, l - P), max(0, t - P), min(hero.width, r + P), min(hero.height, b + P)))
+    save(hero, f"{s}-hero")
     b = bbox(im, 300, 505, 1650, 550)
     save(c(im, b[0] - 2, b[1] - 2, b[2] + 2, b[3] + 2), f"{s}-partners", 90)
 

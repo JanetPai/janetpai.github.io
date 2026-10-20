@@ -1,6 +1,8 @@
 """步驟 5：把作品內頁的每個段落拆成「圖在上、文字在下」。
 輸出：images/{slug}-cs-XX.webp 與 case_html.json"""
 import sys, os, glob, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bgremove
 import numpy as np
 from PIL import Image
 
@@ -32,18 +34,18 @@ PROCESS = '<ol class="steps">' + "".join(
     f'<li><span class="step-no">{i + 1}</span><b>{name}</b>' + "".join(f"<span>{it}</span>" for it in items) + "</li>"
     for i, (name, items) in enumerate(STEPS)) + "</ol>"
 
-# 每個區塊：title、圖（檔名, 範圍 或 None=整張）、文字；pair=左右兩組
+# 每個區塊：title、圖（檔名, 範圍 或 None=整張, 可加第三項去背方式 "key"/"lift"）、文字；pair=左右兩組
 CASES = {
     "laijia": [
         dict(img=("laijia-01", None)),
         dict(img=("laijia-02", None)),
-        dict(img=("laijia-03", (1040, 80, 1820, 1000)), text=LAIJIA_BG + LAIJIA_SUM),
+        dict(img=("laijia-03", (1040, 80, 1820, 1000), "key"), text=LAIJIA_BG + LAIJIA_SUM),
         dict(title="設計流程", html=PROCESS),
         dict(title="Emphasize", pair=[
             dict(img=("laijia-05", (100, 190, 940, 700)), text=f"<p>{CAP_AUDIT}</p>"),
             dict(img=("laijia-05", (990, 190, 1840, 700)), text=f"<p>{CAP_FLOW}</p>"),
         ]),
-        dict(title="Define", img=("laijia-06", (500, 180, 1420, 780)),
+        dict(title="Define", img=("laijia-06", (500, 180, 1420, 780), "key"),
              text="<p>定義階段，透過問題陳述、假設，更好地去歸納出使用者的痛點和需求，並提出可能的解決方案。</p>"),
         dict(pair=[
             dict(title="Competitive Audit", img=("laijia-07", (100, 150, 940, 690)), text=f"<p>{CAP_AUDIT}</p>"),
@@ -53,7 +55,7 @@ CASES = {
             dict(title="Wireframe &amp; Test", img=("laijia-08", (100, 140, 940, 1000))),
             dict(title="User Interface Design", img=("laijia-08", (1000, 140, 1880, 1000))),
         ]),
-        dict(img=("laijia-09", (60, 100, 1000, 980)), text="<h3>特色定稿</h3>\n<p>於是" + LAIJIA_BG.split("<p>於是", 1)[1] + LAIJIA_SUM),
+        dict(img=("laijia-09", (60, 100, 1000, 980), "key"), text="<h3>特色定稿</h3>\n<p>於是" + LAIJIA_BG.split("<p>於是", 1)[1] + LAIJIA_SUM),
         dict(img=("laijia-10", None)),
     ],
     "jimao": [
@@ -153,8 +155,10 @@ for slug, blocks in CASES.items():
     def fig(item, cls="cs-fig"):
         global n
         n += 1
-        name, rect = item
+        name, rect = item[0], item[1]
         im = crop(name, rect)
+        if len(item) > 2:  # 去背
+            im = getattr(bgremove, item[2])(im)
         fn = f"{slug}-cs-{n:02d}.webp"
         im.save(os.path.join(OUT, fn), quality=84, method=6)
         w, h = im.size

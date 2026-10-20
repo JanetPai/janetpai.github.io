@@ -16,6 +16,9 @@ PY() { .venv/bin/python -I "$@"; }
 
 mkdir -p "$W/pages" "$W/hidden" "$W/sections" "$SITE/images"
 
+# 去背工具（macOS 內建主體去背）
+[ -x "$W/lift" ] || swiftc -O -o "$W/lift" lift.swift
+
 echo "1/6 PDF 轉圖片"
 (cd "$W/pages" && swift ../../1_render_pages.swift "../../$PDF" 1.5)
 

@@ -311,6 +311,7 @@ img[data-zoom] { cursor: zoom-in; }
   -webkit-user-drag: none;
   transform-origin: center center;
   cursor: inherit;
+  background: var(--bg);  /* 去背圖片在深色檢視背景上仍看得清楚 */
 }
 .lb-btn {
   border: 0;

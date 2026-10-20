@@ -1,0 +1,37 @@
+#!/bin/zsh
+# 從 PDF 重新產生整個網站（圖片與網頁）。用法：zsh tools/build_all.sh
+set -e
+cd "$(dirname "$0")"
+
+PDF="../JanetPai_portfolio2026.pdf"
+SITE="../website"
+W="_work"   # 中間檔案（可隨時刪除）
+
+# 準備 Python 套件（第一次會自動安裝）
+if [ ! -x .venv/bin/python ]; then
+  python3 -m venv .venv
+  .venv/bin/pip install -q -r requirements.txt
+fi
+PY=".venv/bin/python -I"
+
+mkdir -p "$W/pages" "$W/hidden" "$W/sections" "$SITE/images"
+
+echo "1/6 PDF 轉圖片"
+(cd "$W/pages" && swift ../../1_render_pages.swift "../../$PDF" 1.5)
+
+echo "2/6 裁出 Logo、封面、主圖、照片"
+$PY 2_extract_assets.py "$W/pages" "$SITE/images"
+
+echo "3/6 取出被多餘頁尾蓋住的圖"
+$PY 3_extract_hidden.py "$PDF" "$W/hidden"
+
+echo "4/6 依段落切開作品內容"
+$PY 4_split_sections.py "$W/pages" "$W/hidden" "$W/sections"
+
+echo "5/6 排成「圖在上、文字在下」"
+$PY 5_case_layout.py "$W/sections" "$SITE/images" "$W/case_html.json"
+
+echo "6/6 產生網頁"
+$PY 6_build_pages.py "$SITE" "$W/case_html.json"
+
+echo "完成！"

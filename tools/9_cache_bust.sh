@@ -8,6 +8,6 @@ SITE="../website"
 for f in "$SITE"/assets/*.(css|js); do
   name=${f:t}
   v=$(md5 -q "$f" | cut -c1-8)
-  NAME="$name" V="$v" perl -pi -e 's{(assets/\Q$ENV{NAME}\E)(?:\?v=\w+)?"}{$1?v=$ENV{V}"}g' "$SITE"/index.html "$SITE"/*/index.html
+  NAME="$name" V="$v" perl -pi -e 's{(assets/\Q$ENV{NAME}\E)(?:\?v=\w+)?"}{$1?v=$ENV{V}"}g' "$SITE"/index.html "$SITE"/*/index.html "$SITE"/en/*/index.html
   echo "$name?v=$v"
 done

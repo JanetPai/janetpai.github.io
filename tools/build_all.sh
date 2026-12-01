@@ -46,6 +46,9 @@ zsh 8_graphic_pages.sh
 echo "得獎作品（首頁 Award 分頁與作品頁）"
 zsh 10_award_pages.sh
 
+echo "英文版（website/en/）與語言切換"
+PY 11_english.py
+
 echo "CSS／JS 加上版本號（避免瀏覽器沿用舊檔）"
 zsh 9_cache_bust.sh
 

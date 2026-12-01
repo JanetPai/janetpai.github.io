@@ -16,6 +16,8 @@
 | `tools/6_build_pages.py` | **網站上的文字大多在這裡**（作品標題、說明、About、Contact、footer） |
 | `tools/5_case_layout.py` | 作品內頁「圖在上、文字在下」各段的文字與圖片範圍（哪些圖要去背也在這裡設定） |
 | `tools/bgremove.py` | 去背工具 |
+| `tools/i18n_en.py` | **英文版的文字**（中文 → 英文對照表） |
+| `website/en/` | 英文版網站（由 `tools/11_english.py` 自動產生，不要直接改） |
 
 ## 網站的頁面與網址
 
@@ -31,6 +33,7 @@
 | Contact | `/contact/` |
 | 平面設計：來嘉走走、嘉義縣美食展2025、鄒遊季主視覺、我是小小太空人、蠟筆小新路跑海報、冰雪奇緣集章冊 | `/graphic-laijia/`、`/graphic-food-expo/`、`/graphic-zou/`、`/graphic-astronaut/`、`/graphic-shinchan/`、`/graphic-frozen/` |
 | 得獎作品：Emergency Island、蝶中蝶LIGHT | `/award-emergency-island/`、`/award-butterfly-light/` |
+| 英文版 | 每一頁前面加 `/en`，例如 `/en/`、`/en/laijia/`、`/en/about/` |
 
 ## 製作過程紀錄
 
@@ -67,6 +70,12 @@
     - PDF 轉圖片與取文字可用 `tools/pdfpages.js`（macOS 內建，不需要 Xcode）。
 17. **CSS／JS 版本號**（`tools/9_cache_bust.sh`）：網頁引用 `style.css`、`lightbox.js`、`tabs.js` 時加上 `?v=檔案雜湊`，檔案改了瀏覽器（含手機）就會抓新檔。改完 `website/assets` 裡的檔案後執行 `zsh tools/9_cache_bust.sh`。
 18. **得獎作品**（`tools/10_award_pages.sh`）：Emergency Island（2013 紅點入圍）、蝶中蝶LIGHT（2014 新一代工藝設計 佳作），卡片放在首頁 Award 分頁。來源圖是作品集內頁截圖，存在 `tools/source/award/`；第一張的設計者照片與姓名已遮掉，不放個資。之後有更清楚的圖，換掉來源圖並調整腳本開頭的裁切範圍即可。
+19. **中英文版本**（`tools/11_english.py`、`tools/i18n_en.py`）：每一頁頁首右上角有語言切換（中文頁顯示「EN」、英文頁顯示「中文」），切換後停在同一頁；首頁也會停在同一個分頁。
+    - 中文頁是原稿，英文頁（`website/en/`）是複製中文頁後，依 `tools/i18n_en.py` 把文字換成英文。
+    - **改英文**：修改 `tools/i18n_en.py` 裡的英文，再執行 `python3 tools/11_english.py` 和 `zsh tools/9_cache_bust.sh`。
+    - **改了中文**：中文一改，對照表裡的中文也要改成一樣；漏掉的話，執行 `11_english.py` 會列出沒有翻譯的文字並停止。
+    - 圖片上的文字（例如 APP 畫面、海報）沒有翻譯，英文版用的是同一張圖。
+    - 圖片放大檢視的按鈕說明會依網頁語言自動切換。
 
 ## 文字辨識後修正過的錯字
 
@@ -125,5 +134,6 @@ python3 -m http.server 8765 --directory website
   - 春浪頁的副標與說明
   - 來嘉走走的「踐行者」
 - [ ] 首頁第 6 張卡片換成新作品
+- [ ] 檢查英文版的翻譯（作品名稱的英文是暫定的，例如「來嘉走走」→ Let's Go Chiayi）
 - [x] 有原始圖檔時，替換掉從 PDF 擷取的圖片（作品頁已完成；首頁封面、About 照片尚未有原圖）
 - [ ] 正式上線（GitHub Pages，免費；發布設定已完成，步驟見上方「放上網路」）

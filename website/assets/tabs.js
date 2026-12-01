@@ -1,4 +1,4 @@
-/* 首頁作品分類分頁（UI／Graphic）：點選或用左右鍵切換，網址記住目前分頁（#ui、#graphic） */
+/* 首頁作品分類分頁（UI／Graphic／Award）：點選或用左右鍵切換，網址記住目前分頁（#ui、#graphic、#award）；切換語言時保留目前分頁 */
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   if (!tabs.length) return;
@@ -8,9 +8,16 @@
       var on = t === tab;
       t.setAttribute("aria-selected", on ? "true" : "false");
       t.tabIndex = on ? 0 : -1;
+      if (on) syncLang(t.id.slice(4));
       document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
     });
     if (focus) tab.focus();
+  }
+
+  // 語言切換連結帶上目前分頁，換到另一個語言時停在同一個分頁
+  function syncLang(id) {
+    var a = document.querySelector(".lang-switch");
+    if (a) a.href = a.href.split("#")[0] + "#" + id;
   }
 
   function fromHash() {

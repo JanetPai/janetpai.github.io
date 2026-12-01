@@ -4,19 +4,22 @@
   if (!imgs.length) return;
 
   var MIN = 1, MAX = 5;
+  var en = document.documentElement.lang === "en";
+  var T = en ? { close: "Close", prev: "Previous", next: "Next", out: "Zoom out", in: "Zoom in" }
+             : { close: "關閉", prev: "上一張", next: "下一張", out: "縮小", in: "放大" };
   var box = document.createElement("div");
   box.className = "lb";
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-modal", "true");
   box.innerHTML =
     '<div class="lb-stage"><img class="lb-img" alt=""></div>' +
-    '<button class="lb-btn lb-close" aria-label="關閉">&times;</button>' +
-    '<button class="lb-btn lb-prev" aria-label="上一張">&#8249;</button>' +
-    '<button class="lb-btn lb-next" aria-label="下一張">&#8250;</button>' +
+    '<button class="lb-btn lb-close" aria-label="' + T["close"] + '">&times;</button>' +
+    '<button class="lb-btn lb-prev" aria-label="' + T["prev"] + '">&#8249;</button>' +
+    '<button class="lb-btn lb-next" aria-label="' + T["next"] + '">&#8250;</button>' +
     '<div class="lb-bar">' +
-    '<button class="lb-btn" data-act="out" aria-label="縮小">&minus;</button>' +
+    '<button class="lb-btn" data-act="out" aria-label="' + T["out"] + '">&minus;</button>' +
     '<span class="lb-zoom">100%</span>' +
-    '<button class="lb-btn" data-act="in" aria-label="放大">+</button>' +
+    '<button class="lb-btn" data-act="in" aria-label="' + T["in"] + '">+</button>' +
     '<span class="lb-count"></span>' +
     "</div>";
   document.body.appendChild(box);

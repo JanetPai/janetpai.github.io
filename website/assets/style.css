@@ -489,3 +489,19 @@ img[data-zoom] { cursor: zoom-in; }
 @media (max-width: 480px) {
   .brand span { display: none; }
 }
+
+/* 語言切換（頁首導覽列最後）：中文頁顯示 EN、英文頁顯示 中文 */
+.nav { align-items: center; }
+.nav a.lang-switch {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 26px; padding: 0 11px; white-space: nowrap; line-height: 1;
+  border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 600;
+}
+.nav a.lang-switch:hover { border-color: var(--green); }
+@media (max-width: 720px) {
+  .nav a.lang-switch { height: 24px; padding: 0 9px; font-size: 12px; }
+}
+@media (max-width: 480px) {
+  .nav { gap: 14px; }
+  .nav a.lang-switch { padding: 0 8px; }
+}

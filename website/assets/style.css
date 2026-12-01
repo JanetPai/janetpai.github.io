@@ -90,6 +90,32 @@ a { color: inherit; text-decoration: none; }
 .intro h1 { font-size: 40px; font-weight: 600; line-height: 1.3; margin-bottom: 20px; }
 .intro p { font-size: 18px; line-height: 1.6; }
 
+/* 首頁作品分類分頁（UI／Graphic） */
+.tabs { display: flex; gap: 12px; padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 48px; }
+/* 膠囊狀：未選取為外框，選取時為綠色色塊（與導覽列選取同色）、白字 */
+.tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 24px 8px 20px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.tab:hover { border-color: var(--green); }
+.tab[aria-selected="true"] { background: var(--green); border-color: var(--green); color: var(--white); }
+.tab:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.tab-icon { width: 18px; height: 18px; flex-shrink: 0; }  /* 線條圖示，顏色跟著文字 */
+.grid[hidden] { display: none; }
+
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -162,10 +188,11 @@ a.card:hover .card-img img { transform: scale(1.04); }
 .label { display: block; font-size: 12px; color: var(--light); margin-bottom: 6px; }
 
 .partners { margin-top: 56px; }
-.partners img { height: 29px; width: auto; }
+.partners img { height: 29px; width: auto; max-width: 100%; object-fit: contain; }  /* 寬度不夠時只縮放、不變形 */
+.partners img.award-logo { height: 72px; }  /* 得獎作品的獎項 Logo（直式，需要大一點） */
 
 .hero { margin-top: 32px; }
-.hero img { width: 100%; }
+.hero img { width: 100%; height: auto; max-height: 80vh; object-fit: contain; }
 
 .divider {
   max-width: 1440px;
@@ -199,6 +226,8 @@ a.card:hover .card-img img { transform: scale(1.04); }
 }
 .cs-sub { color: var(--green); font-size: 24px; font-weight: 700; margin-bottom: 20px; }
 .cs-fig { margin: 0; }
+.cs-fig + .cs-fig { margin-top: 48px; }
+.only-narrow { display: none; }  /* 只在手機顯示（例：組合圖在手機改成單張由上到下） */
 .cs-fig img { margin: 0 auto; border-radius: 12px; }
 .cs-fig.full img { width: 100%; max-width: 100% !important; border-radius: 0; }
 .cs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 48px; align-items: start; }
@@ -388,6 +417,9 @@ img[data-zoom] { cursor: zoom-in; }
   .intro { padding-top: 40px; padding-bottom: 32px; }
   .intro h1 { font-size: 30px; margin-bottom: 12px; }
   .intro p { font-size: 15px; }
+  .tabs { gap: 10px; padding-bottom: 20px; margin-bottom: 32px; }
+  .tab { font-size: 15px; padding: 7px 18px 7px 15px; gap: 6px; }
+  .tab-icon { width: 16px; height: 16px; }
 
   .grid { grid-template-columns: 1fr; gap: 44px; }
   .card-title { margin-top: 16px; }
@@ -399,6 +431,8 @@ img[data-zoom] { cursor: zoom-in; }
   .project-sub { font-size: 15px; margin-top: 12px; }
   .partners { margin-top: 32px; }
   .partners img { height: 22px; }
+  .partners img.award-logo { height: 56px; }
+  .partners picture img { height: 44px; }  /* 手機改用兩排的 Logo（每排 22px） */
   .hero { margin-top: 20px; margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); }
   .divider { margin: 36px auto; }
 
@@ -412,6 +446,15 @@ img[data-zoom] { cursor: zoom-in; }
   .cs-title { font-size: 24px; margin-bottom: 24px; }
   .cs-sub { font-size: 20px; margin-bottom: 14px; }
   .cs-fig img { border-radius: 8px; }
+  .cs-fig + .cs-fig { margin-top: 24px; }
+  .only-wide { display: none; }
+  .only-narrow { display: block; }
+  .only-wide + .only-narrow { margin-top: 0; }
+  /* 各作品最後一張重複排列的手機 Mockup：手機上裁成 1:1（左右裁掉，點開放大仍是完整圖） */
+  .cs-fig img[src$="laijia-cs-12.png"],
+  .cs-fig img[src$="wenwen-investor-cs-09.png"],
+  .cs-fig img[src$="wenwen-borrower-cs-03.png"],
+  .cs-fig img[src$="chunlang-cs-02.png"] { aspect-ratio: 1 / 1; object-fit: cover; }
   .cs-fig.full { margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); }
   .cs-pair { grid-template-columns: 1fr; gap: 48px; }
   .cs-text { margin-top: 28px; }

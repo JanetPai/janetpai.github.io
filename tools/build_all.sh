@@ -37,4 +37,16 @@ PY 5_case_layout.py "$W/sections" "$SITE/images" "$W/case_html.json"
 echo "6/6 產生網頁"
 PY 6_build_pages.py "$SITE" "$W/case_html.json"
 
+echo "改用原始素材圖（website/images 裡已有的 png）"
+zsh 7_replace_images.sh
+
+echo "平面設計作品（首頁 Graphic 分頁與作品頁）"
+zsh 8_graphic_pages.sh
+
+echo "得獎作品（首頁 Award 分頁與作品頁）"
+zsh 10_award_pages.sh
+
+echo "CSS／JS 加上版本號（避免瀏覽器沿用舊檔）"
+zsh 9_cache_bust.sh
+
 echo "完成！"

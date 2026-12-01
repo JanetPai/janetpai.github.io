@@ -29,6 +29,8 @@
 | 春浪 | `/chunlang/` |
 | About | `/about/` |
 | Contact | `/contact/` |
+| 平面設計：來嘉走走、嘉義縣美食展2025、鄒遊季主視覺、我是小小太空人、蠟筆小新路跑海報、冰雪奇緣集章冊 | `/graphic-laijia/`、`/graphic-food-expo/`、`/graphic-zou/`、`/graphic-astronaut/`、`/graphic-shinchan/`、`/graphic-frozen/` |
+| 得獎作品：Emergency Island、蝶中蝶LIGHT | `/award-emergency-island/`、`/award-butterfly-light/` |
 
 ## 製作過程紀錄
 
@@ -53,6 +55,18 @@
     - 四個圓形圖示、步道資訊表格、三支手機：把綠色底色去掉；原本在綠底上的白色小字改成深灰色，避免看不見。
     - 其他圖片原本就是網站的米白底色，所以不需處理。其他作品頁沒有去背。
 13. **備份**：所有步驟整理到 `tools/`，並用 Git 版本紀錄保存每一次的變更。也驗證過：從 PDF 重新跑一次，可以得到完全相同的網站。
+14. **換成原始素材圖**（`tools/7_replace_images.sh`、`tools/imgtool.js`）：用「作品集圖片_P7-60_去背PNG_完整版.zip」裡的去背 PNG，取代 5 個作品頁的主圖、合作單位 Logo 與內容圖（共 43 張，存成 `website/images/*.png`）。對應表寫在腳本開頭。
+    - 圖片下方印有說明文字、而網頁上已有同一段文字的，自動裁掉圖上的說明。
+    - 來嘉走走的前兩張組合圖（P08、P09）：電腦版維持組合圖，手機版（寬度 720px 以下）改用單張圖由上到下排列（腳本裡的 SPLITS，樣式為 only-wide／only-narrow）。
+    - 字體規範與色彩規範兩張合併成一張；來嘉走走的合作單位 Logo 從兩排改成一排。
+    - 只用 macOS 內建工具，不需要 Xcode。重新換圖：把 zip 解壓縮後執行 `zsh tools/7_replace_images.sh 解壓縮後的資料夾`。
+    - 春浪頁依 2026 作品集 PDF 第 44～47 頁排版：基本介紹、發想背景＋APP 畫面（P46）、Mockup（P47），文字與版面寫在 `tools/6_build_pages.py`。
+    - 首頁封面、About 照片沒有對應的素材，維持原樣。
+15. **首頁作品分類分頁**：作品上方有「UI」「Graphic」「Award」三個膠囊狀分頁（`website/assets/tabs.js`，產生程式在 `tools/6_build_pages.py`）。網址會記住目前分頁（`#ui`、`#graphic`、`#award`），可用左右鍵切換。Graphic 分頁的作品見第 16 點；Award 分頁的作品見第 18 點。
+16. **平面設計作品**（`tools/8_graphic_pages.sh`）：依 2026 作品集 PDF 第 48～60 頁，做出 6 個平面作品頁（`/graphic-*/`），卡片放在首頁 Graphic 分頁。圖片取自素材包（`website/images/graphic-*.png`），作品標題、副標、段落與圖片的對應都寫在腳本開頭。重新換圖：`zsh tools/8_graphic_pages.sh 素材資料夾`。
+    - PDF 轉圖片與取文字可用 `tools/pdfpages.js`（macOS 內建，不需要 Xcode）。
+17. **CSS／JS 版本號**（`tools/9_cache_bust.sh`）：網頁引用 `style.css`、`lightbox.js`、`tabs.js` 時加上 `?v=檔案雜湊`，檔案改了瀏覽器（含手機）就會抓新檔。改完 `website/assets` 裡的檔案後執行 `zsh tools/9_cache_bust.sh`。
+18. **得獎作品**（`tools/10_award_pages.sh`）：Emergency Island（2013 紅點入圍）、蝶中蝶LIGHT（2014 新一代工藝設計 佳作），卡片放在首頁 Award 分頁。來源圖是作品集內頁截圖，存在 `tools/source/award/`；第一張的設計者照片與姓名已遮掉，不放個資。之後有更清楚的圖，換掉來源圖並調整腳本開頭的裁切範圍即可。
 
 ## 文字辨識後修正過的錯字
 
@@ -67,10 +81,10 @@
 
 ## 怎麼重新產生整個網站
 
-需要一台 Mac（會用到內建的 Swift 和 Python 3）。在「終端機」執行：
+需要一台 Mac（會用到內建的 Swift 和 Python 3）。打開「終端機」，先輸入 `cd `（cd 加一個空格），把這個資料夾拖進終端機視窗會自動貼上路徑，按 Enter 進入資料夾後，再執行：
 
 ```bash
-cd "/Users/cannon928/Desktop/Janet Portfolio Claude" && zsh tools/build_all.sh
+zsh tools/build_all.sh
 ```
 
 第一次執行會自動安裝需要的套件（`tools/requirements.txt`），大約 1～2 分鐘完成。
@@ -78,11 +92,30 @@ cd "/Users/cannon928/Desktop/Janet Portfolio Claude" && zsh tools/build_all.sh
 
 ## 在自己電腦上預覽
 
+同樣先在終端機進入這個資料夾，再執行：
+
 ```bash
-cd "/Users/cannon928/Desktop/Janet Portfolio Claude" && python3 -m http.server 8765 --directory website
+python3 -m http.server 8765 --directory website
 ```
 
 執行後，用瀏覽器打開 http://localhost:8765 。
+（如果出現 `Operation not permitted`，是 macOS 不讓終端機讀取「桌面」：到「系統設定 → 隱私權與安全性 → 檔案與資料夾」允許即可。）
+
+## 放上網路（GitHub Pages，免費）
+
+推送到 GitHub 後，`.github/workflows/pages.yml` 會自動把 `website/` 資料夾發布成網站（PDF 和 tools 不會出現在網站上）。
+
+**第一次設定**
+1. 到 https://github.com 註冊帳號。帳號名稱會出現在網址裡，建議用英文名字。
+2. 安裝 GitHub Desktop（https://desktop.github.com ），用剛註冊的帳號登入。
+3. GitHub Desktop：File → Add Local Repository → 選這個資料夾。
+4. 按「Publish repository」，名稱**一定要填「帳號.github.io」**（例如帳號是 janetpai，就填 `janetpai.github.io`），並**取消勾選「Keep this code private」**（免費版的 GitHub Pages 需要公開）。名稱這樣取，網址才會是 `https://帳號.github.io/`，網站裡的連結也才會正確。
+5. 到 GitHub 網頁上這個 repository 的 Settings → Pages → Build and deployment → Source，選「GitHub Actions」。
+6. 到 Actions 分頁等「發布網站」跑完（約 1～2 分鐘），打開 `https://帳號.github.io/` 就是你的作品集。
+
+**之後更新**：改完網站後，在 GitHub Desktop 寫一句說明按「Commit to main」，再按「Push origin」，1～2 分鐘後網站就會更新。
+
+**注意**：repository 是公開的，裡面所有檔案（包含根目錄的作品集 PDF）和每一次 commit 的作者名稱、Email 都看得到。
 
 ## 還沒完成的事
 
@@ -92,5 +125,5 @@ cd "/Users/cannon928/Desktop/Janet Portfolio Claude" && python3 -m http.server 8
   - 春浪頁的副標與說明
   - 來嘉走走的「踐行者」
 - [ ] 首頁第 6 張卡片換成新作品
-- [ ] 有原始圖檔時，替換掉從 PDF 擷取的圖片
-- [ ] 正式上線（GitHub Pages，免費）
+- [x] 有原始圖檔時，替換掉從 PDF 擷取的圖片（作品頁已完成；首頁封面、About 照片尚未有原圖）
+- [ ] 正式上線（GitHub Pages，免費；發布設定已完成，步驟見上方「放上網路」）

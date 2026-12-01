@@ -77,8 +77,13 @@
     document.documentElement.style.overflow = "";
   }
 
-  imgs.forEach(function (img, i) {
-    img.addEventListener("click", function () { open(i); });
+  // 只在目前看得到的圖之間切換（電腦版／手機版各自隱藏的圖不算）
+  var all = imgs;
+  all.forEach(function (img) {
+    img.addEventListener("click", function () {
+      imgs = all.filter(function (el) { return el.offsetParent !== null; });
+      open(imgs.indexOf(img));
+    });
   });
 
   box.querySelector(".lb-close").addEventListener("click", close);

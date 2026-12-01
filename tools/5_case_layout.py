@@ -13,6 +13,7 @@ JSON_OUT = sys.argv[3]
 # ---------- 文字內容 ----------
 LAIJIA_BG = """<h3>發想背景</h3>
 <p>我們有 5 人做嘉義縣以及旅遊 APP 相關資訊搜集，例如嘉義縣特色景點、美食、縣花……等，透過其更了解嘉義縣的特色。最初為以打造觀光 APP 為方向，而後因為打造 APP 投入金額、維護成本較高，評估打造 APP 不符合效應。</p>
+<h3>特色定稿</h3>
 <p>於是決定打造符合嘉義縣特色－登山，與現有登山資料的平台合作，製作登山活動網頁，並具以下特色：</p>
 <ol><li>結合品牌與社群</li><li>活動形式推廣</li><li>複合文創 IP 三方綜效</li><li>長效期活動區間</li></ol>"""
 LAIJIA_SUM = """<h3>概述</h3>
@@ -55,7 +56,7 @@ CASES = {
             dict(title="Wireframe &amp; Test", img=("laijia-08", (100, 140, 940, 1000))),
             dict(title="User Interface Design", img=("laijia-08", (1000, 140, 1880, 1000))),
         ]),
-        dict(img=("laijia-09", (60, 100, 1000, 980), "key"), text="<h3>特色定稿</h3>\n<p>於是" + LAIJIA_BG.split("<p>於是", 1)[1] + LAIJIA_SUM),
+        dict(img=("laijia-09", (60, 100, 1000, 980), "key")),  # 文字已移到上方「發想背景」區塊的「特色定稿」，這裡只放圖
         dict(img=("laijia-10", None)),
     ],
     "jimao": [

@@ -16,13 +16,13 @@ BIO = [
 ]
 
 PROJECTS = [
-    dict(slug="laijia", title="來嘉走走", year="2023", tag="UI Design | Web",
+    dict(slug="laijia", title="來嘉走走", year="2024", tag="UI Design | Web",
          sub="與嘉義縣文觀局合作、健行筆記和黃阿瑪的後宮生活合作的健行登山活動頁",
          partners="嘉義縣政府、嘉義縣文化觀光局、健行筆記、黃阿瑪的後宮生活",
          meta=[("角色", ROLE), ("團隊", "6 人"), ("時程", "團隊總時程 6 週 | UX 執行 3 週 | UI執行 2 週"),
                ("目的", "打造一個踐行者友善的活動網站")],
          about=LAIJIA_ABOUT),
-    dict(slug="jimao", title="繼茂橡膠2025新版", year="2023", tag="UI Design | APP",
+    dict(slug="jimao", title="繼茂橡膠2025新版", year="2025", tag="UI Design | APP",
          sub="提供繼茂橡膠公司的業務們進行客戶拜訪，並使其主管們可以追蹤最新消息",
          partners="繼茂橡膠 AMORS",
          meta=[("角色", ROLE), ("團隊", "9 人"), ("目的", "將橡膠業務為使用對象的CRM APP做更新改版"),
@@ -40,11 +40,22 @@ PROJECTS = [
                ("專案類型", "FinTech / 投資平台")],
          about=LAIJIA_ABOUT),
     dict(slug="chunlang", title="春浪", year="2023", tag="UI Design | APP",
-         sub="P2P的投資APP", partners="OK",
-         meta=[("角色", ROLE), ("目的", "打造借款人輕鬆借款的好工具：<br>借貸試算容易、還款內容一目瞭然等"),
-               ("專案類型", "FinTech / 投資平台")],
-         about=BIO),
+         sub="P2P的投資APP", partners="Spring Wave",
+         meta=[("角色", ROLE), ("目的", "方便觀看藝人的表演時刻表<br>以及表演舞台的APP")],
+         about=[]),
 ]
+
+# 春浪的內容圖（PDF 第 6 頁沒有，依 2026 作品集 PDF 第 46～47 頁；圖由 7_replace_images.sh 產生）
+EXTRA_CASE = {
+    "chunlang": """<section class="cs">
+<figure class="cs-fig"><img src="../images/chunlang-cs-01.png" alt="" width="1200" height="1627" style="max-width:min(100%,600px)" loading="lazy" decoding="async" data-zoom></figure>
+<div class="cs-text"><h3>發想背景</h3>
+<p>以操作的使用優先順序，設計畫面的亮點及使用順序。<br>像是該次春浪的主視覺 → 購票 → 表演日期 → 舞台 → 表演藝人</p></div>
+</section>
+<section class="cs">
+<figure class="cs-fig full"><img src="../images/chunlang-cs-02.png" alt="" width="2560" height="1440" style="max-width:min(100%,1280px)" loading="lazy" decoding="async" data-zoom></figure>
+</section>""",
+}
 
 
 def size(name):
@@ -167,13 +178,34 @@ home = f"""    <section class="container intro">
       <p>UI 經驗逾 10 年，追求感性科技與人性設計的設計思考<br>是一名擅長把複雜步驟變簡單的設計師</p>
     </section>
     <section class="container">
-      <div class="grid">
+      <div class="tabs" role="tablist" aria-label="作品分類">
+        <button class="tab" type="button" role="tab" id="tab-ui" aria-controls="panel-ui" aria-selected="true"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>UI</button>
+        <button class="tab" type="button" role="tab" id="tab-graphic" aria-controls="panel-graphic" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z"/><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/></svg>Graphic</button>
+        <button class="tab" type="button" role="tab" id="tab-award" aria-controls="panel-award" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.2L7 22l5-3 5 3-1.5-7.8"/></svg>Award</button>
+      </div>
+      <div class="grid" role="tabpanel" id="panel-ui" aria-labelledby="tab-ui">
 {chr(10).join(cards)}
+      </div>
+      <div class="grid" role="tabpanel" id="panel-graphic" aria-labelledby="tab-graphic" hidden>
+        <div class="card empty" aria-hidden="true">
+          <div class="card-img">Coming Soon</div>
+          <div class="card-title"><h2>平面設計作品即將推出</h2></div>
+          <p class="card-meta">&nbsp;</p>
+        </div>
+      </div>
+      <div class="grid" role="tabpanel" id="panel-award" aria-labelledby="tab-award" hidden>
+        <div class="card empty" aria-hidden="true">
+          <div class="card-img">Coming Soon</div>
+          <div class="card-title"><h2>得獎作品即將推出</h2></div>
+          <p class="card-meta">&nbsp;</p>
+        </div>
       </div>
     </section>"""
 write(os.path.join(ROOT, "index.html"),
       page("Janet Pai Portfolio", "Janet Pai — UI / Visual Designer based in Taiwan. UI 經驗逾 10 年的設計師作品集。",
-           "works", home, 0))
+           "works", home, 0).replace(
+          '  <script src="assets/lightbox.js" defer></script>\n',
+          '  <script src="assets/lightbox.js" defer></script>\n  <script src="assets/tabs.js" defer></script>\n'))
 
 # ---------- 作品頁 ----------
 for p in PROJECTS:
@@ -182,11 +214,14 @@ for p in PROJECTS:
     pw, ph = size(f"{s}-partners.webp")
     hw, hh = size(f"{s}-hero.webp")
     meta = "\n".join(f"""            <div><dt>{k}</dt><dd>{v}</dd></div>""" for k, v in p["meta"])
-    about = "\n".join(f"          <p>{t}</p>" for t in p["about"])
+    about = ""
+    if p["about"]:
+        about = "\n        <div class=\"about-project\">\n          <h2>About the project</h2>\n" + \
+            "\n".join(f"          <p>{t}</p>" for t in p["about"]) + "\n        </div>"
     case = ""
-    if s in CASE_HTML:
+    if s in CASE_HTML or s in EXTRA_CASE:
         # 圖在上、文字在下的段落（由 case.py 產生）
-        case = '\n    <section class="container">\n      <div class="case">\n' + CASE_HTML[s] + "\n      </div>\n    </section>"
+        case = '\n    <section class="container">\n      <div class="case">\n' + (CASE_HTML.get(s) or EXTRA_CASE[s]) + "\n      </div>\n    </section>"
     body = f"""    <section class="container">
 {BACK.format(up="../")}
       <div class="project-head">
@@ -206,11 +241,7 @@ for p in PROJECTS:
           <dl>
 {meta}
           </dl>
-        </div>
-        <div class="about-project">
-          <h2>About the project</h2>
-{about}
-        </div>
+        </div>{about}
       </div>
     </section>{case}"""
     write(os.path.join(ROOT, s, "index.html"),
@@ -239,7 +270,6 @@ CONTACTS = [
     ("Email", "待補上"),
     ("Phone", "待補上"),
     ("LINE", "待補上"),
-    ("LinkedIn", "待補上"),
 ]
 items = "\n".join(f"""          <div class="contact-item"><span class="label">{k}</span><p class="pending">{v}</p></div>"""
                   for k, v in CONTACTS)

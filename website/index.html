@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=e7fa1cbe">
 </head>
 <body>
   <header class="site-header">
@@ -32,15 +32,20 @@
       <p>UI 經驗逾 10 年，追求感性科技與人性設計的設計思考<br>是一名擅長把複雜步驟變簡單的設計師</p>
     </section>
     <section class="container">
-      <div class="grid">
+      <div class="tabs" role="tablist" aria-label="作品分類">
+        <button class="tab" type="button" role="tab" id="tab-ui" aria-controls="panel-ui" aria-selected="true"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>UI</button>
+        <button class="tab" type="button" role="tab" id="tab-graphic" aria-controls="panel-graphic" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z"/><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/></svg>Graphic</button>
+        <button class="tab" type="button" role="tab" id="tab-award" aria-controls="panel-award" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.2L7 22l5-3 5 3-1.5-7.8"/></svg>Award</button>
+      </div>
+      <div class="grid" role="tabpanel" id="panel-ui" aria-labelledby="tab-ui">
         <a class="card" href="laijia/">
           <div class="card-img"><img src="images/cover-laijia.webp" alt="來嘉走走" width="900" height="900"></div>
-          <div class="card-title"><h2>來嘉走走</h2><span class="pill">2023</span></div>
+          <div class="card-title"><h2>來嘉走走</h2><span class="pill">2024</span></div>
           <p class="card-meta">UI Design | Web</p>
         </a>
         <a class="card" href="jimao/">
           <div class="card-img"><img src="images/cover-jimao.webp" alt="繼茂橡膠2025新版" width="900" height="900"></div>
-          <div class="card-title"><h2>繼茂橡膠2025新版</h2><span class="pill">2023</span></div>
+          <div class="card-title"><h2>繼茂橡膠2025新版</h2><span class="pill">2025</span></div>
           <p class="card-meta">UI Design | APP</p>
         </a>
         <a class="card" href="wenwen-investor/">
@@ -63,6 +68,50 @@
           <div class="card-title"><h2>新作品即將推出</h2></div>
           <p class="card-meta">&nbsp;</p>
         </div>
+      </div>
+      <div class="grid" role="tabpanel" id="panel-graphic" aria-labelledby="tab-graphic" hidden>
+        <a class="card" href="graphic-zou/">
+          <div class="card-img"><img src="images/graphic-zou-cover.png" alt="嘉義縣-鄒遊季主視覺" width="900" height="900"></div>
+          <div class="card-title"><h2>嘉義縣-鄒遊季主視覺</h2></div>
+          <p class="card-meta">主視覺設計 | banner設計 | LINE圖卡設計</p>
+        </a>
+        <a class="card" href="graphic-laijia/">
+          <div class="card-img"><img src="images/graphic-laijia-cover.png" alt="來嘉走走" width="900" height="900"></div>
+          <div class="card-title"><h2>來嘉走走</h2></div>
+          <p class="card-meta">Logo設計 | 紙本證書設計 | 插畫設計</p>
+        </a>
+        <a class="card" href="graphic-food-expo/">
+          <div class="card-img"><img src="images/graphic-food-expo-cover.png" alt="嘉義縣美食展2025" width="900" height="900"></div>
+          <div class="card-title"><h2>嘉義縣美食展2025</h2><span class="pill">2025</span></div>
+          <p class="card-meta">展場設計 | 贈品設計 | 紀念品設計</p>
+        </a>
+        <a class="card" href="graphic-astronaut/">
+          <div class="card-img"><img src="images/graphic-astronaut-cover.png" alt="LINE原創市集-我是小小太空人" width="900" height="900"></div>
+          <div class="card-title"><h2>LINE原創市集-我是小小太空人</h2></div>
+          <p class="card-meta">主視覺設計 | logo設計 | 海報設計</p>
+        </a>
+        <a class="card" href="graphic-shinchan/">
+          <div class="card-img"><img src="images/graphic-shinchan-cover.png" alt="蠟筆小新-路跑海報" width="900" height="900"></div>
+          <div class="card-title"><h2>蠟筆小新-路跑海報</h2></div>
+          <p class="card-meta">主視覺設計 | logo設計 | 海報設計</p>
+        </a>
+        <a class="card" href="graphic-frozen/">
+          <div class="card-img"><img src="images/graphic-frozen-cover.png" alt="冰雪奇緣-集章冊" width="900" height="900"></div>
+          <div class="card-title"><h2>冰雪奇緣-集章冊</h2></div>
+          <p class="card-meta">集章冊編排</p>
+        </a>
+      </div>
+      <div class="grid" role="tabpanel" id="panel-award" aria-labelledby="tab-award" hidden>
+        <a class="card" href="award-emergency-island/">
+          <div class="card-img"><img src="images/award-emergency-island-cover.png" alt="Emergency Island" width="900" height="900"></div>
+          <div class="card-title"><h2>Emergency Island</h2><span class="pill">2013</span></div>
+          <p class="card-meta">2013紅點入圍</p>
+        </a>
+        <a class="card" href="award-butterfly-light/">
+          <div class="card-img"><img src="images/award-butterfly-light-cover.png" alt="蝶中蝶LIGHT" width="900" height="900"></div>
+          <div class="card-title"><h2>蝶中蝶LIGHT</h2><span class="pill">2014</span></div>
+          <p class="card-meta">2014新一代工藝設計 佳作</p>
+        </a>
       </div>
     </section>
   </main>
@@ -107,6 +156,7 @@
       </div>
     </div>
   </footer>
-  <script src="assets/lightbox.js" defer></script>
+  <script src="assets/lightbox.js?v=51598e86" defer></script>
+  <script src="assets/tabs.js?v=7e93e82e" defer></script>
 </body>
 </html>

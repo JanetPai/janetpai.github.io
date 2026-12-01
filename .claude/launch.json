@@ -6,6 +6,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "8765", "--directory", "website"],
       "port": 8765
+    },
+    {
+      "name": "portfolio-preview-copy",
+      "runtimeExecutable": "/usr/bin/ruby",
+      "runtimeArgs": ["-run", "-e", "httpd", "/private/tmp/claude-501/-Users-janetpai-Desktop---/63c06e0a-4be5-4d92-9cd5-44a0741df969/scratchpad/site", "-p", "8765"],
+      "port": 8765
     }
   ]
 }

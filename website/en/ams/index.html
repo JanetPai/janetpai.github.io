@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AMS Attendance Management System | Janet Pai Portfolio</title>
+  <meta name="description" content="An attendance system for a manufacturing group, bringing leave, overtime, attendance proof and special leave quotas into one “apply → approve → track” flow">
+  <meta property="og:title" content="AMS Attendance Management System | Janet Pai Portfolio">
+  <meta property="og:description" content="An attendance system for a manufacturing group, bringing leave, overtime, attendance proof and special leave quotas into one “apply → approve → track” flow">
+  <link rel="icon" type="image/png" href="../../images/favicon.png">
+  <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css?v=8a20c290">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../"><img src="../../images/logo.webp" alt=""><b>Janet Pai</b><span>Portfolio</span></a>
+      <nav class="nav">
+        <a href="../" class="active">Works</a>
+        <a href="../about/">About</a>
+        <a href="../contact/">Contact</a>
+        <a class="lang-switch" href="../../ams/" hreflang="zh-Hant" lang="zh-Hant" title="中文版">中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container">
+      <a class="back" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to Works</a>
+      <div class="project-head">
+        <div class="project-title"><h1>AMS Attendance Management System</h1><span class="pill">2026</span></div>
+        <p class="project-sub">An attendance system for a manufacturing group, bringing leave, overtime, attendance proof and special leave quotas into one “apply → approve → track” flow</p>
+      </div>
+      <div class="partners">
+        <span class="label">Partners</span>
+        <img src="../../images/jimao-partners.png" alt="GMORS (Jimao Rubber)" width="374" height="116">
+      </div>
+      <div class="hero"><img src="../../images/ams-hero.png" alt="AMS Attendance Management System" width="2560" height="1401" data-zoom></div>
+    </section>
+    <hr class="divider">
+    <section class="container">
+      <div class="project-info">
+        <div class="meta">
+          <dl>
+            <div><dt>Role</dt><dd>UX Designer | UI Designer</dd></div>
+            <div><dt>Goal</dt><dd>Let staff submit fast, let managers approve in one go, and let HR stop chasing people</dd></div>
+            <div><dt>Project type</dt><dd>Internal enterprise system / Attendance management (Web + RWD)</dd></div>
+          </dl>
+        </div>
+        <div class="about-project">
+          <h2>About the project</h2>
+          <p>An attendance system for a manufacturing group, bringing leave, overtime, attendance proof and special leave quotas into one “apply → approve → track” flow</p>
+        </div>
+      </div>
+    </section>
+    <section class="container">
+      <div class="case">
+<section class="cs">
+<div class="cs-text"><h3>Background</h3>
+<p>Attendance forms involve four roles: applicants, managers, HR and admins. Every form has an approval deadline (SLA) and is voided if it isn't signed in time; approved overtime must then be checked against clock-in records.</p>
+<h3>Final Concept</h3>
+<ol><li>One entry point for leave, overtime, attendance proof and special leave quotas</li><li>Approval deadlines and time left shown right in the list</li><li>Select several forms and approve or reject them at once</li><li>Overtime review puts requested hours next to clock-in times</li></ol>
+<h3>Overview</h3>
+<p>Built on Ant Design, the system spans 10 modules, with 240 web and 120 RWD screens. Staff see today's shift and to-dos on the home page, managers handle every pending form in Approvals, and HR gets bulk assignment, batch import, and back-office settings for SLA, notifications and request blocking.</p></div>
+</section>
+<section class="cs">
+<h2 class="cs-title">Design Process</h2>
+<ol class="steps"><li><span class="step-no">1</span><b>Define</b><span>Roles & permissions</span><span>Form types & states</span></li><li><span class="step-no">2</span><b>Ideate</b><span>IA</span><span>User Flow</span><span>Screen numbering</span></li><li><span class="step-no">3</span><b>Wireframe</b><span>Wireframe</span><span>Edge states</span></li><li><span class="step-no">4</span><b>UI Design</b><span>Type Scale</span><span>Visual Design System</span><span>UI Kit</span></li><li><span class="step-no">5</span><b>Prototype</b><span>Web 1920</span><span>RWD 375</span><span>Asset handoff</span></li><li><span class="step-no">6</span><b>Learn</b><span>Key takeaways</span></li></ol>
+</section>
+<section class="cs">
+<h2 class="cs-title">IA</h2>
+<figure class="cs-fig full"><img src="../../images/ams-cs-01.png" alt="" width="2624" height="818" style="max-width:min(100%,1280px)" loading="lazy" decoding="async" data-zoom></figure>
+<div class="cs-text"><p>Each module lists its main roles, so “who sees this page” is settled at the architecture stage. Screens are numbered “group X.Y + letter”, so design, PM and engineering can find the same one of 300+ screens in a second.</p></div>
+</section>
+<section class="cs">
+<h2 class="cs-title">User flow</h2>
+<figure class="cs-fig full"><img src="../../images/ams-cs-02.png" alt="" width="1497" height="609" style="max-width:min(100%,1280px)" loading="lazy" decoding="async" data-zoom></figure>
+<div class="cs-text"><p>The 6 most common journeys are mapped end to end: leave approval, overtime review, special leave quotas, batch import, withdrawing a pending form and revoking an approved one, to make sure no hand-off between roles breaks.</p></div>
+</section>
+<section class="cs">
+<h2 class="cs-title">User Interface Design</h2>
+<figure class="cs-fig full"><img src="../../images/ams-cs-03.png" alt="" width="1920" height="1080" style="max-width:min(100%,1280px)" loading="lazy" decoding="async" data-zoom></figure>
+<div class="cs-text"><h3>The home page is today's attendance dashboard</h3>
+<p>The current work period lights up in a yellow frame, so shift, breaks and clock-ins read at a glance; on the right, pending forms and late arrivals to resolve come first, with deadlines in red.</p></div>
+</section>
+<section class="cs">
+<figure class="cs-fig full"><img src="../../images/ams-cs-04.png" alt="" width="1920" height="1080" style="max-width:min(100%,1280px)" loading="lazy" decoding="async" data-zoom></figure>
+<div class="cs-text"><h3>101 forms to approve? Tick and clear them in one go</h3>
+<p>The list shows each step's deadline and the time left, with color tags on forms about to expire; selecting forms brings up an action bar to approve or reject in bulk. A banner on top reminds approvers of the monthly cut-off so forms aren't voided.</p></div>
+</section>
+<section class="cs">
+<figure class="cs-fig full"><img src="../../images/ams-cs-05.png" alt="" width="1920" height="1298" style="max-width:min(100%,1280px)" loading="lazy" decoding="async" data-zoom></figure>
+<div class="cs-text"><h3>Overtime review, with clock-in times right beside it</h3>
+<p>Each field under “Actual hours” shows the matching clock-in time in orange, so reviewers don't need a separate report; the approval history and activity log on the right show who signed what, and when.</p></div>
+</section>
+<section class="cs">
+<figure class="cs-fig"><img src="../../images/ams-cs-06.png" alt="" width="640" height="3285" style="max-width:min(100%,400px)" loading="lazy" decoding="async" data-zoom></figure>
+<div class="cs-text"><h3>RWD mobile version</h3>
+<p>Re-laid out at 375 px wide with the home page in a single column; submitting, bulk approval and form details all have mobile screens, so work gets done away from the desk.</p></div>
+</section>
+<section class="cs">
+<h2 class="cs-title">Learn</h2>
+<div class="cs-text"><h3>Map the roles before the screens</h3>
+<p>One form is four different pages to four roles; tagging roles in the IA saves a round of rework later.</p>
+<h3>There are more states than screens</h3>
+<p>Pending, rejected, revoking, overdue, empty, multilingual multi-line… listing every edge state is the real work of an enterprise system.</p>
+<h3>Naming is design too</h3>
+<p>Consistent screen numbers keep PM, engineering and design talking about the same screen, so handoff and revisions move faster.</p></div>
+</section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="../"><img src="../../images/logo.webp" alt=""><b>Janet Pai</b><span>Portfolio</span></a>
+      <div class="footer-about">
+        <p>Hello, I'm Janet, a UI designer with over 10 years of experience,<br>turning complex steps into simple, human-centered experiences.</p>
+        <ul class="footer-contact">
+          <li>Phone: <span class="pending">Coming soon</span></li>
+          <li>Email: <span class="pending">Coming soon</span></li>
+        </ul>
+        <div class="social" title="Social links coming soon">
+          <span class="icon" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.5 2 10.5 3.5 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></svg></span>
+          <span class="icon" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 4.6a9 9 0 0 1-2.6.7 4.5 4.5 0 0 0 2-2.5 9 9 0 0 1-2.9 1.1A4.5 4.5 0 0 0 11.8 8 12.8 12.8 0 0 1 2.5 3.3a4.5 4.5 0 0 0 1.4 6 4.5 4.5 0 0 1-2-.6v.1a4.5 4.5 0 0 0 3.6 4.4 4.5 4.5 0 0 1-2 .1 4.5 4.5 0 0 0 4.2 3.1A9 9 0 0 1 1 18.3 12.8 12.8 0 0 0 7.9 20.3c8.3 0 12.8-6.9 12.8-12.8v-.6A9 9 0 0 0 23 4.6z"/></svg></span>
+          <span class="icon" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Works</h3>
+        <a href="../ams/">AMS Attendance Management System</a>
+        <a href="../laijia/">Let's Go Chiayi</a>
+        <a href="../jimao/">Jimao Rubber CRM 2025</a>
+        <a href="../wenwen-investor/">WenWen Credit – Investor</a>
+        <a href="../wenwen-borrower/">WenWen Credit – Borrower</a>
+        <a href="../chunlang/">Spring Wave</a>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <a href="../about/">About</a>
+        <a href="../contact/">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <small>&reg;2026 Janet Pai. All rights reserved.</small>
+        <nav class="nav">
+        <a href="../" class="active">Works</a>
+        <a href="../about/">About</a>
+        <a href="../contact/">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/lightbox.js?v=c5d9706e" defer></script>
+</body>
+</html>

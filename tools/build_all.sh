@@ -46,6 +46,9 @@ zsh 8_graphic_pages.sh
 echo "得獎作品（首頁 Award 分頁與作品頁）"
 zsh 10_award_pages.sh
 
+echo "AMS 差勤管理系統作品頁（首頁 UI 分頁與作品頁）"
+PY 12_ams_page.py
+
 echo "英文版（website/en/）與語言切換"
 PY 11_english.py
 

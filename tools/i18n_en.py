@@ -248,6 +248,54 @@ EN = {
         "It uses scanimation: a pattern that changes as the viewer moves, paired with a striped cage that works with the optical illusion.",
     "蝶中蝶透過翅膀的拍動，來做為錯視手法的中心。因此只要經過燈飾，就可以發現蝴蝶似飛舞的變化":
         "The flapping wings are at the heart of the illusion, so anyone walking past sees the butterflies seem to fly.",
+
+    # ---------- AMS 差勤管理系統（tools/12_ams_page.py） ----------
+    "AMS 差勤管理系統": "AMS Attendance Management System",
+    "AMS 差勤管理系統 | Janet Pai Portfolio": "AMS Attendance Management System | Janet Pai Portfolio",
+    "為製造業集團打造的差勤系統，整合請假、加班、出勤證明與特殊假種額度的「申請 → 簽核 → 查詢」流程":
+        "An attendance system for a manufacturing group, bringing leave, overtime, attendance proof and special leave quotas into one “apply → approve → track” flow",
+    "繼茂橡膠 GMORS": "GMORS (Jimao Rubber)",
+    "讓同仁快速送單、主管一次批完、人事單位少追人":
+        "Let staff submit fast, let managers approve in one go, and let HR stop chasing people",
+    "企業內部系統 / 差勤管理（Web + RWD）": "Internal enterprise system / Attendance management (Web + RWD)",
+    "差勤表單牽涉申請人、主管單位、人事單位、管理員四種角色。每張單都有簽核期限（SLA），沒在期限內簽完就會作廢；加班單核准後，還要再拿打卡紀錄覆核實際工時。":
+        "Attendance forms involve four roles: applicants, managers, HR and admins. Every form has an approval deadline (SLA) and is voided if it isn't signed in time; approved overtime must then be checked against clock-in records.",
+    "一個入口送出請假、加班、出勤證明、特殊假種額度": "One entry point for leave, overtime, attendance proof and special leave quotas",
+    "關卡簽核時限與剩餘簽核時間直接標在列表上": "Approval deadlines and time left shown right in the list",
+    "勾選多筆，一次核准或駁回": "Select several forms and approve or reject them at once",
+    "加班覆核時，申請時間與打卡時間並排比對": "Overtime review puts requested hours next to clock-in times",
+    "以 Ant Design 為基礎延伸，規劃 10 大模組，Web 240 張、RWD 120 張畫面。同仁從首頁就能看到當天班次與待辦，主管在「簽核執行」處理所有待簽單，人事單位另有統一指派、批次匯入，以及後台的 SLA、通知、申請阻擋設定。":
+        "Built on Ant Design, the system spans 10 modules, with 240 web and 120 RWD screens. Staff see today's shift and to-dos on the home page, managers handle every pending form in Approvals, and HR gets bulk assignment, batch import, and back-office settings for SLA, notifications and request blocking.",
+    "角色與權限": "Roles & permissions",
+    "表單類型與狀態": "Form types & states",
+    "畫面編碼規則": "Screen numbering",
+    "例外狀態": "Edge states",
+    "切圖交付": "Asset handoff",
+    "每個模組下方註明主要使用角色，在架構階段就講清楚「誰會看到這一頁」。畫面採「群組 X.Y＋字母」編碼，三百多張畫面，設計、PM、工程都能一秒找到同一張。":
+        "Each module lists its main roles, so “who sees this page” is settled at the architecture stage. Screens are numbered “group X.Y + letter”, so design, PM and engineering can find the same one of 300+ screens in a second.",
+    "把 6 條最常走的路線從頭串到尾：請假核准、加班覆核、特殊假種額度、批次匯入、取消簽核中申請、撤銷已通過申請，確認跨角色交接沒有斷點。":
+        "The 6 most common journeys are mapped end to end: leave approval, overtime review, special leave quotas, batch import, withdrawing a pending form and revoking an approved one, to make sure no hand-off between roles breaks.",
+    "首頁就是今天的差勤儀表板": "The home page is today's attendance dashboard",
+    "目前所在的上班時段以黃框亮起，班次、休息時間、打卡紀錄一眼看完；右側把「簽核中」與「遲到待處理」的單據排在最前面，處理截止時間用紅字提醒。":
+        "The current work period lights up in a yellow frame, so shift, breaks and clock-ins read at a glance; on the right, pending forms and late arrivals to resolve come first, with deadlines in red.",
+    "待簽核 101 張，勾一勾一次批完": "101 forms to approve? Tick and clear them in one go",
+    "列表直接帶出「關卡簽核時限」與「剩餘簽核時間」，快逾時的用色塊標示；勾選後底部浮出操作列，可以批量核准或駁回。頂部提示條提醒每月結算截止，避免單據被作廢。":
+        "The list shows each step's deadline and the time left, with color tags on forms about to expire; selecting forms brings up an action bar to approve or reject in bulk. A banner on top reminds approvers of the monthly cut-off so forms aren't voided.",
+    "加班覆核，打卡時間就在旁邊": "Overtime review, with clock-in times right beside it",
+    "「覆核實際工時」每個欄位旁邊以橘字標出對應的打卡時間，覆核的人不用另開報表比對；右側的簽核歷程與活動紀錄，誰在什麼時候簽了什麼一清二楚。":
+        "Each field under “Actual hours” shows the matching clock-in time in orange, so reviewers don't need a separate report; the approval history and activity log on the right show who signed what, and when.",
+    "RWD 行動版": "RWD mobile version",
+    "以 375 寬重新排版，首頁資訊改成單欄堆疊；送單、批量簽核、明細查詢都有對應畫面，不在座位上也能處理。":
+        "Re-laid out at 375 px wide with the home page in a single column; submitting, bulk approval and form details all have mobile screens, so work gets done away from the desk.",
+    "先畫角色，再畫畫面": "Map the roles before the screens",
+    "同一張單在四種角色眼中是四種頁面，IA 階段就標好角色，後面少改一輪。":
+        "One form is four different pages to four roles; tagging roles in the IA saves a round of rework later.",
+    "狀態比畫面多": "There are more states than screens",
+    "簽核中、已駁回、撤銷中、逾時、空畫面、多語系多行……把例外狀態列齊，才是企業系統真正的工作量。":
+        "Pending, rejected, revoking, overdue, empty, multilingual multi-line… listing every edge state is the real work of an enterprise system.",
+    "命名也是設計": "Naming is design too",
+    "統一的畫面編碼，讓 PM、工程、設計講的是同一張圖，交付和回頭修改都更快。":
+        "Consistent screen numbers keep PM, engineering and design talking about the same screen, so handoff and revisions move faster.",
 }
 
 # 燈箱按鈕等介面文字在 assets/lightbox.js 裡，依 <html lang> 自動切換，不在這裡。

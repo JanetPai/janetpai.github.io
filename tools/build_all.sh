@@ -52,6 +52,9 @@ PY 12_ams_page.py
 echo "英文版（website/en/）與語言切換"
 PY 11_english.py
 
+echo "聯絡資料（tools/contact_info.py）"
+PY 13_contact.py
+
 echo "CSS／JS 加上版本號（避免瀏覽器沿用舊檔）"
 zsh 9_cache_bust.sh
 

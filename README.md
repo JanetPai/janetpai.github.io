@@ -16,6 +16,7 @@
 | `tools/6_build_pages.py` | **網站上的文字大多在這裡**（作品標題、說明、About、Contact、footer） |
 | `tools/5_case_layout.py` | 作品內頁「圖在上、文字在下」各段的文字與圖片範圍（哪些圖要去背也在這裡設定） |
 | `tools/bgremove.py` | 去背工具 |
+| `tools/contact_info.py` | **聯絡資料**（Email、電話、LINE、社群連結），填好後執行 `python3 tools/13_contact.py` |
 | `tools/i18n_en.py` | **英文版的文字**（中文 → 英文對照表） |
 | `website/en/` | 英文版網站（由 `tools/11_english.py` 自動產生，不要直接改） |
 
@@ -82,6 +83,10 @@
     - 來源圖在 `tools/source/ams/`，由 Figma「AMS差勤系統」設計檔匯出；畫面上的人名、員工編號、頭像已模糊處理，不放個資。
     - 主圖、首頁封面（電腦＋手機外框）由腳本自動合成；文字寫在腳本裡，英文在 `tools/i18n_en.py`。
     - 改完執行 `python3 tools/12_ams_page.py`、`python3 tools/11_english.py`。
+- **聯絡資料**（`tools/contact_info.py`、`tools/13_contact.py`）：聯絡資料只要填在一個地方，就會套用到中英文的 Contact 頁和每一頁的 footer。
+  - 用文字編輯器打開 `tools/contact_info.py`，在引號裡填上資料後存檔，例如 `EMAIL = "name@example.com"`。
+  - 執行 `python3 tools/13_contact.py`，再用 GitHub Desktop Commit、Push。
+  - Email 點了會開啟寄信、電話在手機上點了會撥號；社群圖示填了網址才會變成可以點的連結。留空的項目顯示「待補上」。
 
 ## 文字辨識後修正過的錯字
 
@@ -134,7 +139,7 @@ python3 -m http.server 8765 --directory website
 
 ## 還沒完成的事
 
-- [ ] 補上聯絡資料（Contact 頁和 footer 的電話、Email、LINE、LinkedIn、社群連結）
+- [ ] 補上聯絡資料（填在 `tools/contact_info.py`，執行 `python3 tools/13_contact.py`）
 - [ ] 修正佔位文字：
   - 繼茂、投資人、借款人三頁的「About the project」
   - 春浪頁的副標與說明

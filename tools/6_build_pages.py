@@ -175,7 +175,7 @@ cards.append("""        <div class="card empty" aria-hidden="true">
         </div>""")
 home = f"""    <section class="container intro">
       <h1>Hello, there</h1>
-      <p>UI 經驗逾 10 年，追求感性科技與人性設計的設計思考<br>是一名擅長把複雜步驟變簡單的設計師</p>
+      <p>我是Janet，一名UI設計師。<br>UI 經驗逾 10 年，追求感性科技與人性設計的設計思考<br>是一名擅長把複雜步驟變簡單的設計師</p>
     </section>
     <section class="container">
       <div class="tabs" role="tablist" aria-label="作品分類">

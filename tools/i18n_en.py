@@ -45,6 +45,7 @@ EN = {
     "與 Janet Pai 聯絡：APP、網站 UI/UX 設計合作。": "Contact Janet Pai for app and website UI/UX design collaborations.",
 
     # ---------- 首頁 ----------
+    "我是Janet，一名UI設計師。": "I'm Janet, a UI designer.",
     "UI 經驗逾 10 年，追求感性科技與人性設計的設計思考": "Over 10 years in UI design, blending emotional technology with human-centered design thinking —",
     "是一名擅長把複雜步驟變簡單的設計師": "a designer who makes complex steps simple.",
 

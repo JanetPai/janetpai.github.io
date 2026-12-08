@@ -24,7 +24,7 @@ PROJECTS = [
          about=LAIJIA_ABOUT),
     dict(slug="jimao", title="繼茂橡膠2025新版", year="2025", tag="UI Design | APP",
          sub="提供繼茂橡膠公司的業務們進行客戶拜訪，並使其主管們可以追蹤最新消息",
-         partners="繼茂橡膠 AMORS",
+         partners="繼茂橡膠 GMORS",
          meta=[("角色", ROLE), ("團隊", "9 人"), ("目的", "將橡膠業務為使用對象的CRM APP做更新改版"),
                ("專案類型", "CRM APP")],
          about=LAIJIA_ABOUT),

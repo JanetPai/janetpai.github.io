@@ -114,7 +114,7 @@ EN = {
         "In the define phase, problem statements and hypotheses helped us pin down users' pain points and needs, and propose possible solutions.",
 
     # ---------- 繼茂橡膠 ----------
-    "繼茂橡膠 AMORS": "Jimao Rubber AMORS",
+    "繼茂橡膠 GMORS": "Jimao Rubber GMORS",
     "將橡膠業務為使用對象的CRM APP做更新改版": "Redesign the CRM app used by Jimao Rubber's sales team",
     "提供繼茂橡膠公司的業務們進行客戶拜訪，並使其主管們可以追蹤最新消息":
         "Helps Jimao Rubber's sales reps manage client visits and lets their managers follow the latest updates",

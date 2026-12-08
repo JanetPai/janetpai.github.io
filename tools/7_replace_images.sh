@@ -125,6 +125,15 @@ if [ -n "$SRC" ]; then
   done
 fi
 
+# 繼茂（GMORS）Logo：素材包的 P30-Logo 是兩個疊在一起的版本，改用設計師提供的 SVG（tools/source/gmors/）。
+# SVG 是 40 週年版（含標語與 40 週年標誌），只取左上的 GMORS 字標；高度 116（網頁上 29px 的 4 倍）
+GMORS="source/gmors/gmors-logo.svg"
+if [ -f "$GMORS" ]; then
+  osascript -l JavaScript svg2png.js "$GMORS" "$TMP/gmors-full.png" 464 > /dev/null
+  osascript -l JavaScript imgtool.js crop "$TMP/gmors-full.png" "$IMG/jimao-partners.png" 0 0 1446 282 > /dev/null
+  sips --resampleHeight 116 "$IMG/jimao-partners.png" > /dev/null
+fi
+
 # 來嘉走走的合作單位 Logo 一整排太寬：手機改用原本上下兩排的版本（laijia-partners-m）
 if [ -f "$IMG/laijia-partners-m.png" ]; then
   W=$(px "$IMG/laijia-partners-m.png" Width) H=$(px "$IMG/laijia-partners-m.png" Height) perl -0pi -e '
